@@ -1,0 +1,3 @@
+using System.Data;
+namespace SalesPro.WinForms;
+internal static class GridData { public static void Bind(DataGridView grid,List<Dictionary<string,object?>> rows){var t=new DataTable();if(rows.Count>0){foreach(var k in rows[0].Keys)t.Columns.Add(k);foreach(var r in rows)t.Rows.Add(r.Values.Select(v=>(object)Database.Display(v)).ToArray());}grid.DataSource=t;grid.ColumnHeadersDefaultCellStyle.BackColor=Color.FromArgb(225,234,247);grid.EnableHeadersVisualStyles=false;grid.AlternatingRowsDefaultCellStyle.BackColor=Color.FromArgb(246,249,253);foreach(DataGridViewColumn c in grid.Columns)c.HeaderText=System.Text.RegularExpressions.Regex.Replace(c.Name,"(?<=[a-z])(?=[A-Z])"," ");} }

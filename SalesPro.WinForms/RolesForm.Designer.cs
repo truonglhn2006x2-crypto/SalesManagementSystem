@@ -1,0 +1,63 @@
+namespace SalesPro.WinForms;
+partial class RolesForm {
+ private System.ComponentModel.IContainer? components = null;
+ protected override void Dispose(bool disposing) { if(disposing) components?.Dispose(); base.Dispose(disposing); }
+ private Label pageTitle = null!;
+private Label searchLabel = null!;
+private TextBox searchBox = null!;
+private Button reload = null!;
+private Label actionLabel = null!;
+private ComboBox operationBox = null!;
+private Button execute = null!;
+private Button details = null!;
+private DataGridView dataGrid = null!;
+ private void InitializeComponent() {
+ components = new System.ComponentModel.Container();
+ SuspendLayout();
+ pageTitle = new Label();
+pageTitle.Name = "pageTitle"; pageTitle.Location = new Point(22,18); pageTitle.Size = new Size(900,48);
+pageTitle.Text = "Roles";
+pageTitle.ForeColor=Color.FromArgb(23,37,60); pageTitle.Font=new Font("Segoe UI",24F,FontStyle.Bold); pageTitle.BackColor=Color.Transparent;
+searchLabel = new Label();
+searchLabel.Name = "searchLabel"; searchLabel.Location = new Point(24,83); searchLabel.Size = new Size(65,28);
+searchLabel.Text = "Search";
+searchLabel.ForeColor=Color.FromArgb(23,37,60); searchLabel.Font=new Font("Segoe UI",12F,FontStyle.Regular); searchLabel.BackColor=Color.Transparent;
+searchBox = new TextBox();
+searchBox.Name = "searchBox"; searchBox.Location = new Point(95,80); searchBox.Size = new Size(300,32);
+searchBox.TextChanged += Search_Changed;
+reload = new Button();
+reload.Name = "reload"; reload.Location = new Point(410,78); reload.Size = new Size(110,36);
+reload.Text = "Refresh";
+reload.FlatStyle=FlatStyle.Flat; reload.FlatAppearance.BorderSize=0; reload.ForeColor=Color.FromArgb(255,255,255); reload.BackColor=Color.FromArgb(38,120,223); reload.Cursor=Cursors.Hand; reload.Click += Reload_Click;
+actionLabel = new Label();
+actionLabel.Name = "actionLabel"; actionLabel.Location = new Point(24,135); actionLabel.Size = new Size(100,30);
+actionLabel.Text = "Operation";
+actionLabel.ForeColor=Color.FromArgb(23,37,60); actionLabel.Font=new Font("Segoe UI",12F,FontStyle.Regular); actionLabel.BackColor=Color.Transparent;
+operationBox = new ComboBox();
+operationBox.Name = "operationBox"; operationBox.Location = new Point(130,132); operationBox.Size = new Size(350,34);
+operationBox.DropDownStyle=ComboBoxStyle.DropDownList;
+execute = new Button();
+execute.Name = "execute"; execute.Location = new Point(495,130); execute.Size = new Size(150,36);
+execute.Text = "Open operation";
+execute.FlatStyle=FlatStyle.Flat; execute.FlatAppearance.BorderSize=0; execute.ForeColor=Color.FromArgb(255,255,255); execute.BackColor=Color.FromArgb(38,120,223); execute.Cursor=Cursors.Hand; execute.Click += Execute_Click;
+details = new Button();
+details.Name = "details"; details.Location = new Point(660,130); details.Size = new Size(150,36);
+details.Text = "View details";
+details.FlatStyle=FlatStyle.Flat; details.FlatAppearance.BorderSize=0; details.ForeColor=Color.FromArgb(255,255,255); details.BackColor=Color.FromArgb(38,120,223); details.Cursor=Cursors.Hand; details.Click += Details_Click;
+dataGrid = new DataGridView();
+dataGrid.Name = "dataGrid"; dataGrid.Location = new Point(24,190); dataGrid.Size = new Size(1090,650);
+dataGrid.ReadOnly=true; dataGrid.AllowUserToAddRows=false; dataGrid.AllowUserToDeleteRows=false; dataGrid.AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.Fill; dataGrid.SelectionMode=DataGridViewSelectionMode.FullRowSelect; dataGrid.MultiSelect=false; dataGrid.RowHeadersVisible=false; dataGrid.BackgroundColor=Color.White; dataGrid.BorderStyle=BorderStyle.None; dataGrid.AutoGenerateColumns=true; dataGrid.AutoSizeRowsMode=DataGridViewAutoSizeRowsMode.AllCells; dataGrid.Anchor=AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+ Controls.Add(pageTitle);
+Controls.Add(searchLabel);
+Controls.Add(searchBox);
+Controls.Add(reload);
+Controls.Add(actionLabel);
+Controls.Add(operationBox);
+Controls.Add(execute);
+Controls.Add(details);
+Controls.Add(dataGrid);
+ Name="RolesForm"; ClientSize=new Size(1155,880); BackColor=Color.FromArgb(240,244,250); Font=new Font("Segoe UI",10F); AutoScaleMode=AutoScaleMode.Font;
+ Shown += Module_Shown; AutoScroll=true;
+ ResumeLayout(false);
+ }
+}
